@@ -1,0 +1,24 @@
+name: "Provision Tenant Infrastructure"
+
+on:
+    push:
+        branches:
+            - main
+    workflow_dispatch:
+
+jobs:
+    call-linear-infra:
+        # This calls the reusable workflow from the linear-infra-2 repository.
+        # IMPORTANT: Update 'abhishek-verma/linear-infra-2' to match your actual GitHub username or organization holding linear-infra-2.
+        # The '@main' part specifies the branch or tag of the reusable workflow to use.
+        uses: abhishek-verma/linear-infra-2/.github/workflows/terraform.yml@main
+        with:
+            tenant_id: "aws-tenant-123"
+            action: "apply"
+            # We provide the tenant configuration directly as a hardcoded YAML string here
+            config_yaml: |
+                tenant_id: "aws-tenant-123"
+                resources:
+                  ec2:
+                    instance_type: "t3.small"
+        secrets: inherit
