@@ -16,7 +16,8 @@ jobs:
         with:
             tenant_id: "tenant-1"
             action: "apply"
-            # We provide the tenant configuration directly as a hardcoded YAML string here
+            # providing the tenant configuration directly as a hardcoded YAML string here
+            # the tenant_id is used to tag resources
             config_yaml: |
                 tenant_id: "tenant-1"
                 resources:
