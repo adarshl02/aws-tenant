@@ -15,7 +15,7 @@ jobs:
         uses: AbhishekX2004/Linear_Infra_Modules_2/.github/workflows/terraform.yml@main
         with:
             tenant_id: "aws-tenant-123"
-            action: "destroy"
+            action: "destro"
             # We provide the tenant configuration directly as a hardcoded YAML string here
             config_yaml: |
                 tenant_id: "aws-tenant-123"
@@ -26,3 +26,4 @@ jobs:
             AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
             AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
             TF_STATE_BUCKET: ${{ secrets.TF_STATE_BUCKET }}
+            PAT_TOKEN: ${{ secrets.Resuable-workflow-token }}
