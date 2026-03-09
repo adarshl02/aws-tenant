@@ -18,10 +18,10 @@ jobs:
             action: "destroy"
             # We provide the tenant configuration directly as a hardcoded YAML string here
             config_yaml: |
-                tenant_id: "aws-tenant-123"
+                tenant_id: "tenant-1"
                 resources:
                   ec2:
-                    instance_type: "t2.micro"
+                    instance_type: "t2.small"
         secrets:
             AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
             AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
