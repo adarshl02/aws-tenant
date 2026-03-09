@@ -9,13 +9,13 @@ on:
 
 jobs:
     call-linear-infra:
-        # This calls the reusable workflow from the linear-infra-2 repo.
+        # This calls the reusable workflow from the linear-infra-2 repository.
         # IMPORTANT: Update 'abhishek-verma/linear-infra-2' to match your actual GitHub username or organization holding linear-infra-2.
         # The '@main' part specifies the branch or tag of the reusable workflow to use.
         uses: AbhishekX2004/Linear_Infra_Modules_2/.github/workflows/terraform.yml@main
         with:
             tenant_id: "aws-tenant-123"
-            action: "destro"
+            action: "apply"
             # We provide the tenant configuration directly as a hardcoded YAML string here
             config_yaml: |
                 tenant_id: "aws-tenant-123"
