@@ -1,9 +1,6 @@
-name: "Provision Tenant Infrastructure"
+name: "Provision Tenant Infrastructure (Manual)"
 
 on:
-    push:
-        branches:
-            - main
     workflow_dispatch:
         inputs:
             tenant_id:
@@ -36,13 +33,13 @@ jobs:
     call-linear-infra:
         uses: AbhishekX2004/Linear_Infra_Modules_2/.github/workflows/terraform.yml@main
         with:
-            tenant_id: ${{ github.event.inputs.tenant_id || 'tenant-1' }}
-            action: ${{ github.event.inputs.action || 'apply' }}
+            tenant_id: ${{ github.event.inputs.tenant_id }}
+            action: ${{ github.event.inputs.action }}
             config_yaml: |
-                tenant_id: "${{ github.event.inputs.tenant_id || 'tenant-1' }}"
+                tenant_id: "${{ github.event.inputs.tenant_id }}"
                 resources:
                   ec2:
-                    instance_type: "${{ github.event.inputs.instance_type || 't2.micro' }}"
+                    instance_type: "${{ github.event.inputs.instance_type }}"
         secrets:
             AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
             AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
