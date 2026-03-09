@@ -5,24 +5,44 @@ on:
         branches:
             - main
     workflow_dispatch:
-
+        inputs:
+            tenant_id:
+                description: "Unique Tenant ID"
+                required: true
+                default: "tenant-1"
+                type: string
+            action:
+                description: "Action to perform"
+                required: true
+                default: "apply"
+                type: choice
+                options:
+                    - apply
+                    - destroy
+            instance_type:
+                description: "EC2 Instance Type"
+                required: true
+                default: "t2.micro"
+                type: choice
+                options:
+                    - t2.micro
+                    - t2.small
+                    - t2.medium
+                    - t3.micro
+                    - t3.small
+                    - t3.medium
 
 jobs:
     call-linear-infra:
-        # This calls the reusable workflow from the linear-infra-2 repositories..
-        # IMPORTANT: Update 'abhishek-verma/linear-infra-2' to match your actual GitHub username or organization holding linear-infra-2.
-        # The '@main' part specifies the branch or tag of the reusable workflow to use.
         uses: AbhishekX2004/Linear_Infra_Modules_2/.github/workflows/terraform.yml@main
         with:
-            tenant_id: "tenant-1"
-            action: "destroy"
-            # providing the tenant configuration directly as a hardcoded YAML string here
-            # the tenant_id is used to tag resources
+            tenant_id: ${{ github.event.inputs.tenant_id || 'tenant-1' }}
+            action: ${{ github.event.inputs.action || 'apply' }}
             config_yaml: |
-                tenant_id: "tenant-1"
+                tenant_id: "${{ github.event.inputs.tenant_id || 'tenant-1' }}"
                 resources:
                   ec2:
-                    instance_type: "t2.small"
+                    instance_type: "${{ github.event.inputs.instance_type || 't2.micro' }}"
         secrets:
             AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
             AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
