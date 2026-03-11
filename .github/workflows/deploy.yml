@@ -31,7 +31,7 @@ on:
 
 jobs:
     call-linear-infra:
-        uses: AbhishekX2004/Linear_Infra_Modules_2/.github/workflows/terraform.yml@main
+        uses: AbhishekX2004/Linear_Infra_Modules_2/.github/workflows/terraform.yml@feature/multiple-modules
         with:
             tenant_id: ${{ github.event.inputs.tenant_id }}
             action: ${{ github.event.inputs.action }}
