@@ -1,9 +1,6 @@
 name: "Provision Tenant Infrastructure (Auto)"
-
 on:
-    push:
-        branches:
-            - main
+    workflow_dispatch:
 
 jobs:
     call-linear-infra:

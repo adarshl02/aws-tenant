@@ -3,6 +3,7 @@ name: "Provision Tenant Infrastructure (Manual)"
 on:
     workflow_dispatch:
         inputs:
+            # General
             tenant_id:
                 description: "Unique Tenant ID"
                 required: true
@@ -16,18 +17,117 @@ on:
                 options:
                     - apply
                     - destroy
-            instance_type:
-                description: "EC2 Instance Type"
+            region:
+                description: "AWS Region"
                 required: true
-                default: "t2.micro"
+                default: "us-east-1"
                 type: choice
                 options:
-                    - t2.micro
-                    - t2.small
-                    - t2.medium
-                    - t3.micro
-                    - t3.small
-                    - t3.medium
+                    - us-east-1
+                    - us-west-2
+                    - ap-south-1
+            environment:
+                description: "Environment"
+                required: true
+                default: "test"
+                type: choice
+                options:
+                    - dev
+                    - test
+                    - staging
+                    - prod
+
+            # S3
+            bucket_name:
+                description: "S3 Bucket Name"
+                required: true
+                default: "demo-bucket"
+                type: string
+
+            # SQS
+            queue_name:
+                description: "SQS Queue Name"
+                required: true
+                default: "demo-sqs-queue"
+                type: string
+
+            # SNS
+            topic_name:
+                description: "SNS Topic Name"
+                required: true
+                default: "demo-sns-topic"
+                type: string
+
+            # RDS
+            db_name:
+                description: "RDS Database Name"
+                required: true
+                default: "mydemodb"
+                type: string
+            db_username:
+                description: "RDS Database Username"
+                required: true
+                default: "admin"
+                type: string
+            db_password:
+                description: "RDS Database Password"
+                required: true
+                type: string
+
+            # VPC
+            vpc_id:
+                description: "VPC ID"
+                required: true
+                type: string
+            subnet_ids:
+                description: "Comma-separated Subnet IDs"
+                required: true
+                type: string
+            allowed_cidr:
+                description: "Comma-separated Allowed CIDR blocks"
+                required: true
+                default: "172.31.0.0/16"
+                type: string
+
+            # Secrets Manager
+            secret_name:
+                description: "Secret Name"
+                required: true
+                default: "test/db-password"
+                type: string
+            secret_description:
+                description: "Secret Description"
+                required: true
+                default: "Database password"
+                type: string
+            secret_value:
+                description: "Secret Value"
+                required: true
+                type: string
+
+            # IAM
+            policy_name:
+                description: "IAM Policy Name"
+                required: true
+                default: "demo-test-policy"
+                type: string
+            role_name:
+                description: "IAM Role Name"
+                required: true
+                default: "demo-test-role"
+                type: string
+
+            # Cognito
+            user_pool_name:
+                description: "Cognito User Pool Name"
+                required: true
+                default: "demo-pool"
+                type: string
+            client_name:
+                description: "Cognito Client Name"
+                required: true
+                default: "demo-client"
+                type: string
 
 jobs:
     call-linear-infra:
@@ -37,9 +137,35 @@ jobs:
             action: ${{ github.event.inputs.action }}
             config_yaml: |
                 tenant_id: "${{ github.event.inputs.tenant_id }}"
+                region: "${{ github.event.inputs.region }}"
+                environment: "${{ github.event.inputs.environment }}"
+                allowed_cidr:
+                  - "${{ github.event.inputs.allowed_cidr }}"
                 resources:
-                  ec2:
-                    instance_type: "${{ github.event.inputs.instance_type }}"
+                  s3:
+                    bucket_name: "${{ github.event.inputs.bucket_name }}"
+                  sqs:
+                    queue_name: "${{ github.event.inputs.queue_name }}"
+                  sns:
+                    topic_name: "${{ github.event.inputs.topic_name }}"
+                  rds:
+                    db_name: "${{ github.event.inputs.db_name }}"
+                    db_username: "${{ github.event.inputs.db_username }}"
+                    db_password: "${{ github.event.inputs.db_password }}"
+                  vpc:
+                    vpc_id: "${{ github.event.inputs.vpc_id }}"
+                    subnet_ids:
+                      - "${{ github.event.inputs.subnet_ids }}"
+                  secretmanager:
+                    secret_name: "${{ github.event.inputs.secret_name }}"
+                    description: "${{ github.event.inputs.secret_description }}"
+                    secret_value: "${{ github.event.inputs.secret_value }}"
+                  iam:
+                    policy_name: "${{ github.event.inputs.policy_name }}"
+                    role_name: "${{ github.event.inputs.role_name }}"
+                  cognito:
+                    user_pool_name: "${{ github.event.inputs.user_pool_name }}"
+                    client_name: "${{ github.event.inputs.client_name }}"
         secrets:
             AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
             AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
