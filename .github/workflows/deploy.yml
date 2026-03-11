@@ -72,10 +72,12 @@ on:
             vpc_id:
                 description: "VPC ID"
                 required: true
+                default: "vpc-0fdc62dd9156ad8cc"
                 type: string
             subnet_ids:
                 description: "Comma-separated Subnet IDs"
                 required: true
+                default: "subnet-09e408d83d902bd50,subnet-00c6c5dd162a6d9de"
                 type: string
             allowed_cidr:
                 description: "Comma-separated Allowed CIDR blocks"
@@ -97,6 +99,7 @@ on:
             secret_value:
                 description: "Secret Value"
                 required: true
+                default: "mysecretpassword"
                 type: string
 
             # IAM
