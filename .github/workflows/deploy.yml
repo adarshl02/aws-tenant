@@ -35,7 +35,7 @@ on:
             bucket_name:
                 description: "S3 Bucket Name"
                 required: true
-                default: "demo-bucket"
+                default: "demo-bucket-1060411"
                 type: string
 
             # SQS
