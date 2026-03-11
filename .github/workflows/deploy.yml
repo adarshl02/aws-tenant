@@ -21,11 +21,7 @@ on:
                 description: "AWS Region"
                 required: true
                 default: "us-east-1"
-                type: choice
-                options:
-                    - us-east-1
-                    - us-west-2
-                    - ap-south-1
+                type: string
             environment:
                 description: "Environment"
                 required: true
