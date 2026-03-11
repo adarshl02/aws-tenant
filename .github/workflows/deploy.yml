@@ -66,6 +66,7 @@ on:
             db_password:
                 description: "RDS Database Password"
                 required: true
+                default: "mysecretpassword"
                 type: string
 
             # VPC
