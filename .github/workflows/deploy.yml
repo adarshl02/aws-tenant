@@ -30,6 +30,11 @@ on:
                 options:
                     - dev
                     - prod
+            eks_cluster_name:
+                description: "EKS Cluster Name (from K8s-Cluster-Linear-Infra)"
+                required: true
+                default: "linear-infra-eks"
+                type: string
 
             # S3
             bucket_name:
@@ -95,12 +100,7 @@ on:
             secret_description:
                 description: "Secret Description"
                 required: true
-                default: "Database password"
-                type: string
-            secret_value:
-                description: "Secret Value"
-                required: true
-                default: "mysecretpassword"
+                default: "Tenant connection details"
                 type: string
 
             # IAM
@@ -137,6 +137,7 @@ jobs:
                 tenant_id: "${{ github.event.inputs.tenant_id }}"
                 region: "${{ github.event.inputs.region }}"
                 environment: "${{ github.event.inputs.environment }}"
+                eks_cluster_name: "${{ github.event.inputs.eks_cluster_name }}"
                 allowed_cidr:
                   - "${{ github.event.inputs.allowed_cidr }}"
                 resources:
@@ -157,7 +158,6 @@ jobs:
                   secretmanager:
                     secret_name: "${{ github.event.inputs.secret_name }}"
                     description: "${{ github.event.inputs.secret_description }}"
-                    secret_value: "${{ github.event.inputs.secret_value }}"
                   iam:
                     policy_name: "${{ github.event.inputs.policy_name }}"
                     role_name: "${{ github.event.inputs.role_name }}"
